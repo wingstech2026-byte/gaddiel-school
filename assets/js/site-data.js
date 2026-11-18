@@ -45,7 +45,7 @@ window.SITE = {
   links: {
     facebook: "[PLACEHOLDER Facebook page URL]",
     googleReviews: "[PLACEHOLDER Google reviews URL]",
-    gofundme: "[PLACEHOLDER GoFundMe URL]",
+    gofundme: "https://gofund.me/2c6c747b9",
     /* WhatsApp Channel invite link, e.g. https://whatsapp.com/channel/... */
     whatsappChannel: "[PLACEHOLDER WhatsApp Channel link]",
     directions: "https://www.google.com/maps/dir/?api=1&destination=43+Fort+Street,+Freetown,+Sierra+Leone",
@@ -63,7 +63,9 @@ window.SITE = {
   founded: "13 September 2021",
   currentYear: "2026/2027",
   stats: {
-    pupils: 98,     // pupils this academic year
+    pupils: 97,     // pupils this academic year
+    boys: 48,
+    girls: 49,
     years: 5,       // years since we opened
     teachers: 6     // number of teachers
   },
@@ -76,7 +78,7 @@ window.SITE = {
     { year: "2023/2024", pupils: 25 },
     { year: "2024/2025", pupils: 57 },
     { year: "2025/2026", pupils: 72 },
-    { year: "2026/2027", pupils: 98 }
+    { year: "2026/2027", pupils: 97 }
   ],
 
   /* STAFF (About page). Photo files live in assets/img/ */
@@ -94,10 +96,10 @@ window.SITE = {
     name: "Ms. Christiana R. M. Cole",
     role: "Director",
     photo: "assets/img/director.jpg",
-    teaser: "When we opened our doors on 13 September 2021 we had just three pupils. Today, by God’s grace, we have 98.",
+    teaser: "When we opened our doors on 13 September 2021 we had just three pupils. Today, by God’s grace, we have 97.",
     greeting: "Dear parents, families and friends,",
     paragraphs: [
-      "Welcome to Gaddiel Nursery & Preparatory School. When we opened our doors on 13 September 2021, we had just three pupils, one teacher, a helper and a maintenance worker. Today, by God’s grace, we have 98 pupils and a dedicated team of six teachers, a helper and a maintenance worker.",
+      "Welcome to Gaddiel Nursery & Preparatory School. When we opened our doors on 13 September 2021, we had just three pupils, one teacher, a helper and a maintenance worker. Today, by God’s grace, we have 97 pupils and a dedicated team of six teachers, a helper and a maintenance worker.",
       "Our motto, “Ep All Pikin Dem Fo Betteh”, is our promise to you: we are here to help every child, not just a few, grow in knowledge, confidence and good character.",
       "Our small classes mean every child is known by name, taught with patience and encouraged to reach their full potential. We follow each child’s progress and behaviour closely, and we keep parents informed.",
       "We would love to welcome you and your child. Please come and visit us at 43 Fort Street, Monday to Friday, 8:00 AM to 3:00 PM."
@@ -140,7 +142,7 @@ window.SITE = {
   ],
 
   /* SUPPORT PAGE: what donations will pay for */
-  gofundmeGoal: "[PLACEHOLDER goal amount]",
+  gofundmeGoal: "$150,000",
   donationNeeds: [
     "[PLACEHOLDER] More classroom space",
     "[PLACEHOLDER] Desks and chairs",
@@ -151,7 +153,7 @@ window.SITE = {
   ],
 
   /* Text used when people share the Support page */
-  shareText: "In 2021, Gaddiel Nursery & Preparatory School started with just 3 pupils. Today we have 98! Help us keep growing and give every child in our community a strong start. Please give or share:",
+  shareText: "In 2021, Gaddiel Nursery & Preparatory School started with just 3 pupils. Today we have 97! Help us keep growing and give every child in our community a strong start. Please give or share:",
 
   /* WEBSITE DEVELOPER (credit at the very bottom of every page).
      WhatsApp: digits only with country code, e.g. "23276123456" */

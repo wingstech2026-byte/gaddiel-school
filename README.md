@@ -70,7 +70,7 @@ Until the phone, WhatsApp and other links are added, buttons that use them show 
 
 Open `assets/js/site-data.js`:
 
-1. Change `pupils: 98` to the new number.
+1. Change `pupils: 97` to the new number.
 2. Change `years: 5` and `teachers: 6` if needed.
 3. In `enrolment`, copy the last line, paste it underneath and change it, e.g.
    `{ year: "2027/2028", pupils: 120 },`
@@ -78,7 +78,7 @@ Open `assets/js/site-data.js`:
 
 The counters on the Home page, the bar chart on the About page and the numbers on the Support page update by themselves.
 
-Some sentences on the About and Support pages also mention the year-by-year numbers in words (for example "now 98 pupils in this academic year, 2026/2027"). Update those sentences in `about.html` and `support.html` too.
+Some sentences on the About and Support pages also mention the year-by-year numbers in words (for example "now 97 pupils in this academic year, 2026/2027"). Update those sentences in `about.html` and `support.html` too.
 
 ---
 
