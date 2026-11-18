@@ -397,16 +397,26 @@
           data.append("_captcha", "false");
           data.append("Sent from page", location.href.split("#")[0]);
         }
-        fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        var headers = { Accept: "application/json" };
+        var body = data;
+        if (!useFormspree) {
+          headers["Content-Type"] = "application/json";
+          body = JSON.stringify(Object.fromEntries(data));
+        }
+        fetch(form.action, { method: "POST", body: body, headers: headers })
           .then(function (r) {
-            if (!r.ok) throw new Error(r.status);
-            return r.json().catch(function () { return {}; });
+            if (!r.ok) throw new Error("Form service returned " + r.status);
+            return r.json();
           })
-          .then(function (j) {
-            if (j && (j.success === false || j.success === "false")) throw new Error(j.message || "not sent");
+          .then(function (result) {
+            if (!useFormspree && (!result || (result.success !== true && result.success !== "true"))) {
+              throw new Error("FormSubmit did not confirm delivery");
+            }
             done();
           })
-          .catch(function () { showStatus("err", "Sorry, your message could not be sent. Please check your internet connection and try again, or call us."); })
+          .catch(function () {
+            showStatus("err", "We could not confirm that your message was sent. Please try again or email the school directly at " + toEmail + ".");
+          })
           .then(function () { btn.disabled = false; btn.textContent = label; });
       });
       function showStatus(kind, text) {
