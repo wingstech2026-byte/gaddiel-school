@@ -47,7 +47,7 @@ Search the project for the word `PLACEHOLDER` to find every one. They are:
 | Parent reviews | `site-data.js` → `reviews` | 2–3 short real quotes, **with the parents' permission** |
 | Website address | `site-data.js` → `siteUrl`, plus every `.html` file, `sitemap.xml` and `robots.txt` | the real address once the site is live (see section 9) |
 | Admission requirements | `admissions.html` (yellow box) | ages, documents to bring, fees, when forms are available |
-| Director’s welcome letter | `site-data.js` → `directorWelcome` | a **draft** written from the approved wording. The Director should read and edit it, then change `draft: true` to `draft: false` to remove the yellow DRAFT note |
+| Welcome messages (Proprietress and Director) | `index.html`, section `id="welcome"` | plain text paragraphs |
 | Teachers’ names, classes, introductions and photos | `site-data.js` → `teachers` and `supportStaff` | the six teachers, the helper and the maintenance worker (see section 11) |
 | Fees list | `assets/docs/gaddiel-fees.pdf` | replace with the real fees (see section 12) |
 | Documents to bring | `assets/docs/gaddiel-admission-form.pdf`, section 3 | replace the PDF with the school’s own version once the list is confirmed |

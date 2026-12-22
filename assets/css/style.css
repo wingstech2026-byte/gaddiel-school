@@ -739,3 +739,23 @@ html[data-text-size="2"] { font-size: 125%; }
 .first-three { margin-top: 48px; }
 .first-three .section-head { margin-bottom: 20px; }
 .swatch.sw-gold { background: linear-gradient(90deg, #f4c20d 0 33%, #1f4fd6 33% 66%, #22a35a 66%); }
+
+/* Things the school has not filled in yet stay hidden */
+.ph-off { display: none !important; }
+body.no-mobile-bar { padding-bottom: 0; }
+.mobile-bar--one { grid-template-columns: 1fr; }
+.mobile-bar--one .ph-off { display: none !important; }
+
+/* Gallery: show the whole picture (posters with words) */
+.gallery img.fit-whole { object-fit: contain; background: #fff; }
+
+/* Welcome messages (Home page) */
+.welcome-letter { align-items: start; }
+.welcome-letter + .welcome-letter { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--line, #e3e8f0); }
+.welcome-letter h2 { margin-top: 4px; }
+.welcome-letter .letter-sign { margin-top: 18px; }
+@media (min-width: 760px) {
+  .director--flip { grid-template-columns: 1fr 280px; }
+  .director--flip > img { order: 2; border-radius: 28px 28px 90px 28px; }
+  .welcome-letter > img { position: sticky; top: 110px; }
+}

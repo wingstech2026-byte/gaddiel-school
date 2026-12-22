@@ -42,7 +42,6 @@
     channel: function () { return isPH(get("links.whatsappChannel")) ? null : S.links.whatsappChannel; },
     directions: function () { return get("links.directions"); }
   };
-  var PH_LABEL = { tel: "phone number", whatsapp: "WhatsApp number", email: "email address", facebook: "Facebook page link", reviews: "Google reviews link", gofundme: "GoFundMe link", channel: "WhatsApp Channel link" };
   function link(kind) { var f = LINKS[kind]; return f ? f() : null; }
 
   function applyLink(a) {
@@ -53,16 +52,9 @@
       if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
     } else {
       a.href = "#";
-      a.classList.add("is-placeholder");
-      a.title = "Coming soon: the school's " + (PH_LABEL[kind] || "link") + " will be added here";
+      a.classList.add("is-placeholder");   // hidden by hideMissing() until the real link is added
     }
   }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a.is-placeholder");
-    if (!a) return;
-    e.preventDefault();
-    alert("Coming soon. " + a.title.replace("Coming soon: ", "").replace(/^t/, "T") + ".");
-  });
 
   /* ---------- Shared header ---------- */
   var NAV = [
@@ -565,36 +557,6 @@
       '<a class="btn btn--whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text) + '">' + I.whatsapp + "Share on WhatsApp</a>";
   }
 
-  /* ---------- Director's welcome pop-up ---------- */
-  function directorWelcome() {
-    var btns = $$("[data-open-director]"), d = S.directorWelcome;
-    if (!btns.length || !d) return;
-    var dlg = document.createElement("dialog");
-    dlg.className = "director-dialog";
-    dlg.setAttribute("aria-labelledby", "dw-title");
-    dlg.innerHTML = '<button class="dlg-close" type="button" aria-label="Close the welcome letter">&times;</button>' +
-      '<div class="dlg-head"><img src="' + esc(d.photo) + '" alt="" width="84" height="105"><div><p class="eyebrow">A welcome from our Director</p><h2 id="dw-title">Welcome to Gaddiel</h2></div></div>' +
-      (d.draft ? '<p class="placeholder-note">[DRAFT] This letter is waiting for the Director’s approval.</p>' : "") +
-      "<p>" + esc(d.greeting) + "</p>" +
-      (d.paragraphs || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
-      "<p>" + esc(d.signoff) + "<br><strong>" + esc(d.name) + "</strong><br>" + esc(d.role) + ", " + esc(S.name) + "</p>";
-    document.body.appendChild(dlg);
-    var opener = null;
-    function onClose() { document.body.style.overflow = ""; if (opener) opener.focus(); }
-    function close() { if (dlg.close) dlg.close(); else { dlg.removeAttribute("open"); onClose(); } }
-    dlg.addEventListener("close", onClose);
-    $(".dlg-close", dlg).addEventListener("click", close);
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        opener = b;
-        document.body.style.overflow = "hidden";
-        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-        $(".dlg-close", dlg).focus();
-      });
-    });
-  }
-
   /* ---------- "On this page" bar: highlight the section in view ---------- */
   function subnav() {
     var bar = $(".subnav");
@@ -716,14 +678,14 @@
       install();
     });
 
-    // Small "Get the app" pop-up on phones (not on the app page, not when already installed).
-    // Closing it hides it for 14 days on that phone.
+    // Small "Get the app" pop-up on phones: Home page only, once a month on each phone,
+    // never when the app is already installed. It closes by itself after 12 seconds.
     var KEY = "gnaps-app-pop";
-    var onAppPage = /app\.html$/.test(location.pathname);
+    var onHome = page === "index.html";
     var pop = null;
     function closePop() { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; }
     function hiddenUntil() { try { return Number(localStorage.getItem(KEY)) || 0; } catch (err) { return 0; } }
-    if (!standalone && !onAppPage && (isIOS || isAndroid) && Date.now() > hiddenUntil()) {
+    if (!standalone && onHome && (isIOS || isAndroid) && Date.now() > hiddenUntil()) {
       setTimeout(function () {
         pop = document.createElement("div");
         pop.className = "app-pop";
@@ -734,11 +696,10 @@
           '<a class="btn btn--gold" href="app.html" data-pop-install>' + (isIOS ? "How to" : "Get app") + "</a>" +
           '<button class="app-pop-close" type="button" aria-label="Close">&times;</button>';
         document.body.appendChild(pop);
-        $(".app-pop-close", pop).addEventListener("click", function () {
-          try { localStorage.setItem(KEY, String(Date.now() + 14 * 864e5)); } catch (err) {}
-          closePop();
-        });
-      }, 5000);
+        try { localStorage.setItem(KEY, String(Date.now() + 30 * 864e5)); } catch (err) {}
+        $(".app-pop-close", pop).addEventListener("click", closePop);
+        setTimeout(closePop, 12000);
+      }, 6000);
     }
   }
 
@@ -769,13 +730,45 @@
     $$("[data-pay-ref]").forEach(function (el) { el.textContent = p.reference; });
   }
 
+  /* ---------- Hide anything the school has not filled in yet ----------
+     Links with no address (phone, Facebook...) and any text still marked
+     [PLACEHOLDER] are hidden, so visitors never see them. */
+  function hideMissing() {
+    function off(el) { if (el) el.classList.add("ph-off"); }
+    function isOff(el) { return el.classList.contains("ph-off") || !!el.closest(".ph-off"); }
+    $$("a.is-placeholder").forEach(function (a) { off(a.closest(".footer-list li, .contact-list li, li[data-icon]") || a); });
+    var UNITS = [".faq-item", ".review", ".staff-card", ".pay-card", ".placeholder-note", "li", "tr", "p", "h3"];
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, hits = [];
+    while ((n = walk.nextNode())) if (/\[(PLACEHOLDER|DRAFT)/i.test(n.nodeValue)) hits.push(n.parentNode);
+    hits.forEach(function (el) {
+      if (el.closest("script, noscript, style")) return;
+      for (var k = 0; k < UNITS.length; k++) { var u = el.closest(UNITS[k]); if (u) { off(u); return; } }
+      off(el);
+    });
+    // stand-in pictures ("PLACEHOLDER PHOTO") until a real photo is added
+    $$('img[src*="placeholder-"]').forEach(function (img) { off(img.closest(".lightbox-thumb, button[data-full]") || img); });
+    // a list with nothing left in it: hide its whole section (and its "On this page" link)
+    ["#teachers", "#support-staff", "#reviews", "#payment-methods", "#donation-needs"].forEach(function (sel) {
+      var box = $(sel);
+      if (!box || !box.children.length) return;
+      if ([].some.call(box.children, function (c) { return !isOff(c); })) return;
+      var sec = box.closest("section");
+      off(sec);
+      if (sec && sec.id) $$('.subnav a[href="#' + sec.id + '"]').forEach(off);
+    });
+    var bar = $(".mobile-bar");
+    if (bar && !$$("a", bar).some(function (a) { return !isOff(a); })) { off(bar); document.body.classList.add("no-mobile-bar"); }
+    else if (bar && $$("a", bar).some(isOff)) bar.classList.add("mobile-bar--one");
+  }
+
   /* ---------- Start ---------- */
   renderHeader();
   renderFooter();
   reviews(); staff(); people("teachers", S.teachers); people("support-staff", S.supportStaff); enrolmentChart(); progressStory(); donationNeeds(); share();
   bindData();
-  counters(); reveal(); maps(); lightbox(); forms(); upcoming(); directorWelcome(); subnav();
+  counters(); reveal(); maps(); lightbox(); forms(); upcoming(); subnav();
   announcement(); textSize(); installApp(); galleryFilters(); paymentMethods();
+  hideMissing();
   motion();
 
   /* ---------- Offline mode: save visited pages on the phone ---------- */

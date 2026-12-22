@@ -8,6 +8,8 @@
    - Only change the text between the quotes "like this".
    - Keep every comma at the end of a line.
    - Anything marked [PLACEHOLDER] still needs the real details.
+     Visitors never see it: the website hides that line, button or card
+     until the real detail is typed in.
    - Dated events (term dates, holidays) are in assets/data/calendar.json
    - News stories are in assets/data/news.json
    ===================================================================== */
@@ -83,29 +85,14 @@ window.SITE = {
 
   /* STAFF (About page). Photo files live in assets/img/ */
   staff: [
-    { name: "Mrs. Josephine Olu Taylor", role: "Proprietress", photo: "assets/img/proprietress.jpg" },
-    { name: "Ms. Christiana R. M. Cole", role: "Director", photo: "assets/img/director.jpg" },
+    { name: "Mrs. Josephine Olu-Taylor", role: "Proprietress", photo: "assets/img/proprietress.jpg?v=2" },
+    { name: "Ms. Christiana Rachael Cole", role: "Director", photo: "assets/img/director.jpg" },
     { name: "Ms. Rachael Cole", role: "Administrator / Teacher", photo: "assets/img/placeholder-staff.svg" }
   ],
 
-  /* DIRECTOR'S WELCOME (Home page pop-up). Each paragraph is one line in quotes.
-     [DRAFT] This letter was drafted from the school's approved wording.
-     The Director should read it, change anything, then set draft: false */
-  directorWelcome: {
-    draft: true,
-    name: "Ms. Christiana R. M. Cole",
-    role: "Director",
-    photo: "assets/img/director.jpg",
-    teaser: "When we opened our doors on 13 September 2021 we had just three pupils. Today, by God’s grace, we have 97.",
-    greeting: "Dear parents, families and friends,",
-    paragraphs: [
-      "Welcome to Gaddiel Nursery & Preparatory School. When we opened our doors on 13 September 2021, we had just three pupils, one teacher, a helper and a maintenance worker. Today, by God’s grace, we have 97 pupils and a dedicated team of six teachers, a helper and a maintenance worker.",
-      "Our motto, “Ep All Pikin Dem Fo Betteh”, is our promise to you: we are here to help every child, not just a few, grow in knowledge, confidence and good character.",
-      "Our small classes mean every child is known by name, taught with patience and encouraged to reach their full potential. We follow each child’s progress and behaviour closely, and we keep parents informed.",
-      "We would love to welcome you and your child. Please come and visit us at 43 Fort Street, Monday to Friday, 8:00 AM to 3:00 PM."
-    ],
-    signoff: "God bless you,"
-  },
+  /* WELCOME MESSAGES from the Proprietress and the Director are on the
+     Home page: edit them in index.html, in the section id="welcome". */
+
 
   /* TEACHERS (Our staff page). Replace each [PLACEHOLDER] with the real
      name, class and a short introduction. Photos go in assets/img/ */
@@ -144,12 +131,12 @@ window.SITE = {
   /* SUPPORT PAGE: what donations will pay for */
   gofundmeGoal: "$150,000",
   donationNeeds: [
-    "[PLACEHOLDER] More classroom space",
-    "[PLACEHOLDER] Desks and chairs",
-    "[PLACEHOLDER] Books and reading materials",
-    "[PLACEHOLDER] Teaching aids",
-    "[PLACEHOLDER] NPSE preparation",
-    "[PLACEHOLDER] Teacher salaries"
+    "More classroom space",
+    "Desks and chairs",
+    "Books and reading materials",
+    "Teaching aids",
+    "NPSE preparation",
+    "Teacher salaries"
   ],
 
   /* Text used when people share the Support page */
