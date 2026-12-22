@@ -8,3 +8,6 @@
 # Tool folders
 .playwright-mcp/
 .vscode/
+
+# Saved chats (private, never upload)
+oldchat_from_claude.txt
