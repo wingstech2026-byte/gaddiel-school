@@ -54,7 +54,6 @@ Search the project for the word `PLACEHOLDER` to find every one. They are:
 | Krio page | `krio.html` | a **draft**. Ask a fluent Krio speaker to check it, then remove the yellow DRAFT box |
 | WhatsApp Channel link | `site-data.js` → `links.whatsappChannel` | the invite link of the school’s WhatsApp Channel (section 22) |
 | Payment details | `site-data.js` → `payments` | the school’s **own** Orange Money and Afrimoney numbers, account names and bank details (section 21) |
-| FAQ answers for ages and fees | `admissions.html` → "Questions parents often ask" | search for `[PLACEHOLDER]` in the FAQ section |
 | Phone and email for Google | `index.html` and `contact.html`, in the block that starts `<script type="application/ld+json">` | same phone and email as above |
 | Term dates and event dates | `assets/data/calendar.json` | the school's real dates (see section 4) |
 | Staff photo for Ms. Rachael Cole | `assets/img/placeholder-staff.svg` | see section 6 |
