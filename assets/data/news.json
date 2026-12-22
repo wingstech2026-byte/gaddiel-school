@@ -2,6 +2,20 @@
   "_help": "Newest story first. date is YYYY-MM-DD. image is optional (a file in assets/img/). Each paragraph is one line in quotes inside body, separated by commas.",
   "news": [
     {
+      "id": "christmas-week-2026",
+      "date": "2026-12-23",
+      "title": "🎄 Christmas Week at Gaddiel 🎄",
+      "image": "assets/img/church-pupils-singing-sm.jpg",
+      "imageAlt": "Gaddiel pupils singing together",
+      "summary": "It’s Christmas week in Freetown, and we are celebrating at Gaddiel Nursery & Preparatory School!",
+      "body": [
+        "Carol Service: Thursday, 17 December 2026",
+        "Christmas Party: Saturday, 19 December 2026",
+        "We thank God for our children, parents, teachers, and supporters near and far. Wishing you all a Merry Christmas and a blessed New Year!",
+        "#GaddielSchool #Freetown #SierraLeone #MerryChristmas"
+      ]
+    },
+    {
       "id": "christmas-message-2026",
       "date": "2026-11-10",
       "title": "A Christmas message from our Proprietress",
@@ -20,8 +34,8 @@
       "id": "first-term-dates-2026",
       "date": "2026-11-09",
       "title": "First term activities: exams, Carol Service and Christmas Party",
-      "image": "assets/img/church-pupils-singing-sm.jpg",
-      "imageAlt": "Gaddiel pupils singing together",
+      "image": "assets/img/church-pupils-sm.jpg",
+      "imageAlt": "Gaddiel pupils in uniform seated in church",
       "summary": "Final exams are on 7 December, the Carol Service is on 17 December and the Christmas Party is on 19 December.",
       "body": [
         "Final exams: Monday 7 December 2026.",
